@@ -1,0 +1,189 @@
+!DOCTYPE html
+html lang=es
+head
+meta charset=UTF-8
+meta name=viewport content=width=device-width, initial-scale=1.0
+titleChilevisión Playertitle
+
+script src=httpscdn.jsdelivr.netnpmhls.js@latestscript
+
+style
+{
+    margin0;
+    padding0;
+    box-sizingborder-box;
+    font-familySegoe UI, Arial, sans-serif;
+}
+
+body{
+    background#0f0f0f;
+    color#fff;
+}
+
+header{
+    height70px;
+    background#181818;
+    displayflex;
+    align-itemscenter;
+    justify-contentspace-between;
+    padding0 20px;
+    border-bottom1px solid #2a2a2a;
+}
+
+.logo{
+    font-weightbold;
+    font-size16px;
+    color#fff;
+}
+
+.live{
+    displayflex;
+    align-itemscenter;
+    gap8px;
+    font-size13px;
+    color#ccc;
+}
+
+.livebefore{
+    content;
+    width9px;
+    height9px;
+    backgroundred;
+    border-radius50%;
+}
+
+#clock{
+    font-size13px;
+    color#999;
+}
+
+video{
+    width100%;
+    heightcalc(100vh - 140px);
+    backgroundblack;
+}
+
+.controls{
+    displayflex;
+    justify-contentcenter;
+    gap10px;
+    padding12px;
+    background#181818;
+}
+
+button{
+    background#2a2a2a;
+    colorwhite;
+    bordernone;
+    padding10px 14px;
+    border-radius5px;
+    cursorpointer;
+}
+
+buttonhover{
+    background#3a3a3a;
+}
+
+footer{
+    height50px;
+    displayflex;
+    align-itemscenter;
+    justify-contentcenter;
+    color#777;
+    font-size13px;
+    border-top1px solid #2a2a2a;
+}
+
+a{
+    color#8bdc65;
+    text-decorationnone;
+}
+style
+head
+
+body
+
+header
+    div class=logoChilevisióndiv
+    div class=liveEN VIVOdiv
+    div id=clockdiv
+header
+
+video id=video autoplay muted playsinline controlsvideo
+
+div class=controls
+    button onclick=enterFullscreen()Pantalla completabutton
+    button onclick=startRecording()Grabarbutton
+    button onclick=stopRecording()Detenerbutton
+    button onclick=downloadRecording()Descargarbutton
+div
+
+footer
+    a href=httpswww.youtube.com@Dante_Media target=_blank
+        Creador Dante Media
+    a
+footer
+
+script
+const video = document.getElementById('video');
+
+ CHILEVISIÓN STREAM 
+const src = httpsredirector.rudo.videohls-video10b92cafdf3646cbc1e727f3dc76863621a327fdchvchv.smilplaylist.m3u8PlaylistM3UCL;
+
+let recorder;
+let chunks = [];
+
+ HLS LOAD 
+if (Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(src);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () = video.play().catch(()={}));
+} else {
+    video.src = src;
+}
+
+ FULLSCREEN 
+function enterFullscreen(){
+    document.documentElement.requestFullscreen.();
+}
+
+ CLOCK 
+function updateClock(){
+    document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('es-CL');
+}
+setInterval(updateClock,1000);
+updateClock();
+
+ RECORD 
+function startRecording(){
+    const stream = video.captureStream();
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+
+    recorder.ondataavailable = e = chunks.push(e.data);
+    recorder.onstop = () = {
+        window.recordedBlob = new Blob(chunks,{type'videowebm'});
+    };
+
+    recorder.start();
+}
+
+function stopRecording(){
+    recorder.state !== inactive && recorder.stop();
+}
+
+function downloadRecording(){
+    if(!window.recordedBlob) return;
+
+    const url = URL.createObjectURL(window.recordedBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = chilevision_grabacion.webm;
+    a.click();
+}
+script
+
+body
+html
